@@ -3,6 +3,7 @@
 // declare modules here
 pub mod app;
 pub mod pages;
+pub mod state;
 pub mod styles;
 pub mod types;
 pub use app::TemplateApp;

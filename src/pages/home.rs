@@ -7,7 +7,7 @@ use crate::types::wallet_import::WalletImport;
 use serde_json;
 
 use egui::{Align, Button, Color32, Layout, RichText, vec2};
-use egui_toast::{Toast, ToastKind, ToastOptions, ToastStyle, Toasts};
+use egui_toast::{Toast, ToastKind, ToastOptions, ToastStyle};
 use rfd;
 
 pub fn render_home_page(app: &mut TemplateApp, ctx: &egui::Context) {
@@ -47,11 +47,11 @@ pub fn render_home_page(app: &mut TemplateApp, ctx: &egui::Context) {
 
                 // Button 2: Create Wallet
                 let create_wallet_button = ui.add(create_wallet_option_button(
-                    "Create wallet",
+                    "Enter wallet",
                     colors::GREEN_400,
                 ));
                 if create_wallet_button.clicked() {
-                    println!("Create wallet button clicked");
+                    println!("Enter wallet button clicked");
                     app.page = Page::CreateWallet;
                 }
 

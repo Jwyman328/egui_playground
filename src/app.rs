@@ -1,5 +1,6 @@
 use crate::pages::create_wallet::render_create_wallet_page;
 use crate::pages::home::render_home_page;
+use crate::state::home_page_state::{HomePageState, Toggles};
 use crate::types::wallet_import::WalletImport;
 use egui_toast::Toasts;
 
@@ -17,6 +18,9 @@ pub struct TemplateApp {
 
     #[serde(skip)] // This how you opt-out of serialization of a field
     pub toasts: Toasts,
+
+    #[serde(skip)] // TODO, should probably just make HomePageState serializable
+    pub home_page_state: HomePageState,
 }
 
 impl Default for TemplateApp {
@@ -30,6 +34,10 @@ impl Default for TemplateApp {
             toasts: Toasts::new()
                 .anchor(egui::Align2::RIGHT_TOP, (20.0, 20.0))
                 .direction(egui::Direction::BottomUp),
+            home_page_state: HomePageState {
+                welcome_message: "Welcome to the Wallet App!".to_owned(),
+                toggle: Toggles::Basic,
+            },
         }
     }
 }
