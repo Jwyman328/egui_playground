@@ -1,6 +1,8 @@
 use crate::pages::create_wallet::render_create_wallet_page;
 use crate::pages::home::render_home_page;
+use crate::pages::playground::render_playground;
 use crate::state::home_page_state::{HomePageState, Toggles};
+use crate::state::playground_page_state::PlaygroundPageState;
 use crate::types::wallet_import::WalletImport;
 use egui_toast::Toasts;
 
@@ -21,6 +23,9 @@ pub struct TemplateApp {
 
     #[serde(skip)] // TODO, should probably just make HomePageState serializable
     pub home_page_state: HomePageState,
+
+    #[serde(skip)] // TODO, should probably just make HomePageState serializable
+    pub playground_page_state: PlaygroundPageState,
 }
 
 impl Default for TemplateApp {
@@ -38,6 +43,9 @@ impl Default for TemplateApp {
                 welcome_message: "Welcome to the Wallet App!".to_owned(),
                 toggle: Toggles::Basic,
             },
+            playground_page_state: PlaygroundPageState {
+                is_window_open: false,
+            },
         }
     }
 }
@@ -46,6 +54,7 @@ impl Default for TemplateApp {
 pub enum Page {
     Home,
     CreateWallet,
+    Playground,
 }
 
 impl TemplateApp {
@@ -54,13 +63,14 @@ impl TemplateApp {
         // This is also where you can customize the look and feel of egui using
         // `cc.egui_ctx.set_visuals` and `cc.egui_ctx.set_fonts`.
 
+        Self::default()
         // Load previous app state (if any).
         // Note that you must enable the `persistence` feature for this to work.
-        if let Some(storage) = cc.storage {
-            eframe::get_value(storage, eframe::APP_KEY).unwrap_or_default()
-        } else {
-            Self::default()
-        }
+        // if let Some(storage) = cc.storage {
+        //     eframe::get_value(storage, eframe::APP_KEY).unwrap_or_default()
+        // } else {
+        //     Self::default()
+        // }
     }
 }
 
@@ -99,6 +109,7 @@ impl eframe::App for TemplateApp {
             match self.page {
                 Page::Home => render_home_page(self, ctx),
                 Page::CreateWallet => render_create_wallet_page(self, ctx),
+                Page::Playground => render_playground(self, ctx),
             }
         });
     }

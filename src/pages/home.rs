@@ -16,61 +16,83 @@ pub fn render_home_page(app: &mut TemplateApp, ctx: &egui::Context) {
 
         // Show toasts on this frame
         app.toasts.show(ctx);
+        let available_width = ui.available_width();
 
-        let heading = ui.label(
-            RichText::new("Live Wallet")
-                .size(50.0)
-                .color(colors::BLUE_400),
-        );
-
-        ui.with_layout(egui::Layout::top_down(egui::Align::Center), |_ui| heading);
-
+        ui.add_space(50.0);
         ui.horizontal(|ui| {
-            // Items will flow horizontally
+            ui.add_space(available_width / 2.6);
 
-            // Push item to the right (like flex-grow or space-between)
-            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                let import_wallet_button = ui.add(create_wallet_option_button(
-                    "Import wallet",
-                    colors::BLUE_400,
-                ));
-                if import_wallet_button.clicked() {
-                    println!("Import wallet button clicked");
-                    // open import file dialog
-                    let path_buf = rfd::FileDialog::new()
-                        .add_filter("JSON", &["json"])
-                        .set_title("Import wallet")
-                        .pick_file();
+            ui.label(
+                RichText::new("Live Wallet")
+                    .size(50.0)
+                    .color(colors::BLUE_400),
+            );
 
-                    handle_import_wallet_file(path_buf, app);
-                }
+            ui.add_space(available_width / 3.0);
+        });
 
-                // Button 2: Create Wallet
-                let create_wallet_button = ui.add(create_wallet_option_button(
-                    "Enter wallet",
-                    colors::GREEN_400,
-                ));
-                if create_wallet_button.clicked() {
-                    println!("Enter wallet button clicked");
-                    app.page = Page::CreateWallet;
-                }
+        let side_padding = ui.available_width() * 0.1;
 
-                // Button 3: Settings
-                let settings_button = ui.add(create_wallet_option_button(
-                    "Hardware wallet",
-                    colors::BLUE_700,
-                ));
-                if settings_button.clicked() {
-                    println!("Create wallet button clicked");
-                    // app.page = Page::Settings;
-                }
-            });
+        ui.add_space(ui.available_height() / 6.0);
+        ui.horizontal(|ui| {
+            let total_button_width = ui.available_width() * 0.7;
+            let each_button_width = total_button_width / 3.0;
+            let each_button_height = each_button_width;
+
+            ui.add_space(side_padding * 1.4);
+
+            // Button 1: Import Wallet
+            let import_wallet_button = ui.add(create_wallet_option_button(
+                each_button_width,
+                each_button_height,
+                "Import wallet",
+                colors::BLUE_400,
+            ));
+            if import_wallet_button.clicked() {
+                println!("Import wallet button clicked");
+                // open import file dialog
+                let path_buf = rfd::FileDialog::new()
+                    .add_filter("JSON", &["json"])
+                    .set_title("Import wallet")
+                    .pick_file();
+
+                handle_import_wallet_file(path_buf, app);
+            }
+
+            // Button 2: Create Wallet
+            let create_wallet_button = ui.add(create_wallet_option_button(
+                each_button_width,
+                each_button_height,
+                "Enter wallet",
+                colors::GREEN_400,
+            ));
+            if create_wallet_button.clicked() {
+                println!("Enter wallet button clicked");
+                app.page = Page::CreateWallet;
+            }
+
+            // Button 3: Hardware Wallet
+            let hardware_wallet_button = ui.add(create_wallet_option_button(
+                each_button_width,
+                each_button_height,
+                "Hardware wallet",
+                colors::BLUE_700,
+            ));
+            if hardware_wallet_button.clicked() {
+                println!("Hardware wallet button clicked");
+                // TODO open hardware wallet modal
+            }
         });
     });
 }
 
-fn create_wallet_option_button(text: &'_ str, color: Color32) -> Button<'_> {
-    let button_size = vec2(150.0, 50.0); // width, height
+fn create_wallet_option_button(
+    width: f32,
+    height: f32,
+    text: &'_ str,
+    color: Color32,
+) -> Button<'_> {
+    let button_size = vec2(width, height);
     let background_color = Color32::WHITE;
     return Button::new(
         RichText::new(text)
