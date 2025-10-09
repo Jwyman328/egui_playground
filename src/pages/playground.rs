@@ -6,7 +6,7 @@ use crate::styles::colors;
 use crate::types::wallet_import::WalletImport;
 use serde_json;
 
-use egui::{Button, Color32, Id, RichText};
+use egui::{Button, Color32, Direction, Id, RichText};
 
 pub fn render_playground(app: &mut TemplateApp, ctx: &egui::Context) {
     // egui::TopBottomPanel::top("first_top")
@@ -259,42 +259,76 @@ pub fn render_playground(app: &mut TemplateApp, ctx: &egui::Context) {
             // })
             //
             //
-            egui::Frame::default()
-                .stroke(egui::Stroke::new(5.0, Color32::RED)) // Optional border
-                .outer_margin(20)
-                .show(ui, |ui| {
-                    ui.set_min_height(ui.available_height());
-                    let num_items = 5.0; // Number of items in the layout
-                    let total_height = ui.available_height();
-                    let item_height = 100.0; // Width of each item (you can adjust this)
-                    let space_between =
-                        (total_height - item_height * num_items) / (num_items - 1.0) as f32;
+            ui.columns(4, |columns| {
+                columns[0].vertical_centered(|ui| if ui.button("Assets").clicked() {});
+                columns[1].vertical_centered(|ui| if ui.button("Send").clicked() {});
+                columns[2].vertical_centered(|ui| if ui.button("Swap").clicked() {});
+                columns[3].vertical_centered(|ui| if ui.button("Offer Swap").clicked() {});
+            });
 
-                    // Create horizontal layout with space between items
-                    ui.vertical_centered_justified(|ui| {
-                        ui.add_space(space_between);
+            ui.allocate_ui_with_layout(
+                ui.available_size(),
+                egui::Layout {
+                    main_dir: Direction::LeftToRight,
+                    main_wrap: false,
+                    main_align: egui::Align::Center,
+                    main_justify: false,
+                    cross_align: egui::Align::Center,
+                    cross_justify: false,
+                },
+                |ui| {
+                    ui.group(|ui| {
                         ui.label("Item 1");
 
-                        // Space between the first and second items
-                        ui.add_space(space_between);
+                        ui.add_space(50.0); // Space between items
 
                         ui.label("Item 2");
+                    })
+                },
+            );
+            egui::Frame::default()
+                .stroke(egui::Stroke::new(1.0, Color32::RED)) // Optional border
+                .outer_margin(0)
+                .show(ui, |ui| {
+                    ui.set_min_height(ui.available_height());
+                    ui.set_min_width(ui.available_width());
+                    // let num_items = 5.0; // Number of items in the layout
+                    // let total_height = ui.available_height();
+                    // let item_height = 100.0; // Width of each item (you can adjust this)
+                    // let space_between =
+                    //     (total_height - item_height * num_items) / (num_items - 1.0) as f32;
 
-                        // Space between the second and third items
-                        ui.add_space(space_between);
+                    // ui.horizontal_centered(|ui| {
+                    //     ui.label("Item 1");
+                    //
+                    //     ui.label("Item 2");
+                    // });
 
-                        ui.label("Item 3");
-
-                        // Space between the third and fourth items
-                        ui.add_space(space_between);
-
-                        ui.label("Item 4");
-
-                        // Space between the fourth and fifth items
-                        ui.add_space(space_between);
-
-                        ui.label("Item 5");
-                    });
+                    // Create horizontal layout with space between items
+                    // ui.vertical_centered_justified(|ui| {
+                    //     ui.add_space(space_between);
+                    //     ui.label("Item 1");
+                    //
+                    //     // Space between the first and second items
+                    //     ui.add_space(space_between);
+                    //
+                    //     ui.label("Item 2");
+                    //
+                    //     // Space between the second and third items
+                    //     ui.add_space(space_between);
+                    //
+                    //     ui.label("Item 3");
+                    //
+                    //     // Space between the third and fourth items
+                    //     ui.add_space(space_between);
+                    //
+                    //     ui.label("Item 4");
+                    //
+                    //     // Space between the fourth and fifth items
+                    //     ui.add_space(space_between);
+                    //
+                    //     ui.label("Item 5");
+                    // });
                 });
 
             // // You can also use ui.allocate_space() to manually allocate space if needed
